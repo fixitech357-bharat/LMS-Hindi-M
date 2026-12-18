@@ -1,0 +1,4 @@
+.pgdata
+uploads
+.env
+*.exe
