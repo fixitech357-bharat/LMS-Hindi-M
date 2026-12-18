@@ -181,7 +181,7 @@ function App() {
   if (showSplash) return <SplashScreen />;
 
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route 
           path="/" 
@@ -189,7 +189,7 @@ function App() {
             isLoggedIn ? (
               <Navigate to="/dashboard" replace />
             ) : (
-              <Landing onLogin={() => window.location.href = '/login'} />
+              <Landing onLogin={() => window.location.href = import.meta.env.BASE_URL + 'login'} />
             )
           } 
         />

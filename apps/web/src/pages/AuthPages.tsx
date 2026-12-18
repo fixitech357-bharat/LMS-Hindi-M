@@ -119,7 +119,7 @@ export const Login: React.FC<AuthPagesProps> = ({ onLoginSuccess }) => {
 
   return (
     <div className="relative min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <a href="/" className="absolute top-5 left-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors"><ArrowRight className="h-3.5 w-3.5 rotate-180" /> Back to Home</a>
+      <a href={import.meta.env.BASE_URL} className="absolute top-5 left-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors"><ArrowRight className="h-3.5 w-3.5 rotate-180" /> Back to Home</a>
       <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-8 shadow-xl">
         <div className="text-center mb-8">
           <BrandHeader />
@@ -280,7 +280,7 @@ export const Register: React.FC<AuthPagesProps> = ({ onLoginSuccess }) => {
 
   return (
     <div className="relative min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <a href="/" className="absolute top-5 left-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors"><ArrowRight className="h-3.5 w-3.5 rotate-180" /> Back to Home</a>
+      <a href={import.meta.env.BASE_URL} className="absolute top-5 left-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors"><ArrowRight className="h-3.5 w-3.5 rotate-180" /> Back to Home</a>
       {showTerms && (
         <TermsAndConditions 
           onAccept={() => { setAcceptedTerms(true); setShowTerms(false); }} 
@@ -465,7 +465,7 @@ export const ForgotPassword: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <a href="/" className="absolute top-5 left-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors"><ArrowRight className="h-3.5 w-3.5 rotate-180" /> Back to Home</a>
+      <a href={import.meta.env.BASE_URL} className="absolute top-5 left-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors"><ArrowRight className="h-3.5 w-3.5 rotate-180" /> Back to Home</a>
       <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-8 shadow-xl">
         <div className="text-center mb-8">
           <BrandHeader />
