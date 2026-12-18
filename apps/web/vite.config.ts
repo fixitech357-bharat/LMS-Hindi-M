@@ -10,6 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@xtutiraiseup/shared": path.resolve(__dirname, "../../packages/shared/src"),
     },
   },
   optimizeDeps: {
