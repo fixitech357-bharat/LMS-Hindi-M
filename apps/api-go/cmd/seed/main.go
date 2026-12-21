@@ -221,6 +221,9 @@ func main() {
 		}
 	}
 
+	// Hindi Through Tamil interactive book course.
+	seedBookCourse(ctx, tx, tutorIDs[0], now)
+
 	// One paid payment + active subscription per paid student. Plan, price and features match the catalog.
 	paidPayments := 0
 	for idx := range studentIDs {

@@ -1,6 +1,9 @@
 package api
 
-import "time"
+import (
+	"encoding/json"
+	"time"
+)
 
 type UserJSON struct {
 	ID                    string     `json:"_id"`
@@ -85,19 +88,20 @@ type LessonJSON struct {
 	ThumbnailURL string    `json:"thumbnailUrl,omitempty"`
 	IsPremium    bool      `json:"isPremium"`
 	Order        int       `json:"order"`
+	BookContent  json.RawMessage `json:"bookContent,omitempty"`
 	CreatedAt    time.Time `json:"createdAt"`
 	UpdatedAt    time.Time `json:"updatedAt"`
 }
 
 const lessonCols = `id::text, course_id::text, title, description, youtube_url,
 COALESCE(instagram_url, ''), COALESCE(thumbnail_url, ''), is_premium, "order",
-created_at, updated_at`
+COALESCE(book_content, 'null'::jsonb), created_at, updated_at`
 
 func lessonDest(l *LessonJSON) []any {
 	return []any{
 		&l.ID, &l.CourseID, &l.Title, &l.Description, &l.YoutubeURL,
 		&l.InstagramURL, &l.ThumbnailURL, &l.IsPremium, &l.Order,
-		&l.CreatedAt, &l.UpdatedAt,
+		&l.BookContent, &l.CreatedAt, &l.UpdatedAt,
 	}
 }
 

@@ -1,0 +1,107 @@
+import type { BookSection } from './types';
+
+export const BOOK_A: BookSection[] = [
+  {
+    key: '01-vowels',
+    title: 'எழுத்து பயிற்சி – Hindi Vowels (स्वर)',
+    subtitle: 'Book page 5–8 • உயிர் எழுத்துக்கள்',
+    icon: '🔤',
+    layout: 'letters',
+    intro: 'Hindi has 11 vowels (स्वर) and 2 extra sounds (अं, अः). Each card shows the Hindi letter, its Tamil sound and an example word.',
+    groups: [
+      {
+        title: 'स्वर (Vowels)',
+        note: 'Read the Hindi letter, then say the Tamil sound aloud. Read the example word.',
+        items: [
+          { hindi: 'अ', tamil: 'அ', roman: 'a', example: 'अनार', exampleTamil: 'மாதுளை' },
+          { hindi: 'आ', tamil: 'ஆ', roman: 'aa', example: 'आम', exampleTamil: 'மாம்பழம்' },
+          { hindi: 'इ', tamil: 'இ', roman: 'i', example: 'इमली', exampleTamil: 'புளி' },
+          { hindi: 'ई', tamil: 'ஈ', roman: 'ee', example: 'ईख', exampleTamil: 'கரும்பு' },
+          { hindi: 'उ', tamil: 'உ', roman: 'u', example: 'उल्लू', exampleTamil: 'ஆந்தை' },
+          { hindi: 'ऊ', tamil: 'ஊ', roman: 'oo', example: 'ऊन', exampleTamil: 'கம்பளி நூல்' },
+          { hindi: 'ऋ', tamil: 'ரு', roman: 'ri', example: 'ऋषि', exampleTamil: 'முனிவர்' },
+          { hindi: 'ए', tamil: 'ஏ', roman: 'e', example: 'एक', exampleTamil: 'ஒன்று' },
+          { hindi: 'ऐ', tamil: 'ஐ', roman: 'ai', example: 'ऐनक', exampleTamil: 'கண்ணாடி' },
+          { hindi: 'ओ', tamil: 'ஓ', roman: 'o', example: 'ओखली', exampleTamil: 'உரல்' },
+          { hindi: 'औ', tamil: 'ஔ', roman: 'au', example: 'औषधि', exampleTamil: 'மருந்து' },
+          { hindi: 'अं', tamil: 'அம்', roman: 'am', example: 'अंगूर', exampleTamil: 'திராட்சை' },
+          { hindi: 'अः', tamil: 'அஃ', roman: 'ah', example: 'अतः', exampleTamil: 'ஆகையால்' },
+        ],
+      },
+    ],
+    tips: [
+      'Vowels are called स्वर (svar). They are complete sounds by themselves.',
+      'अं has a dot on top (anusvara). अः has two dots (visarga).',
+    ],
+    quiz: [
+      { q: "Which Hindi letter sounds like Tamil 'ஆ'?", options: ['अ', 'आ', 'इ', 'ए'], answer: 1 },
+      { q: 'ऐनक (ஐனக்) means what in Tamil?', options: ['மருந்து', 'கண்ணாடி', 'திராட்சை', 'ஒன்று'], answer: 1 },
+      { q: "अनार means:", options: ['மாம்பழம்', 'மாதுளை', 'புளி', 'ஆந்தை'], answer: 1 },
+    ],
+  },
+  {
+    key: '02-matras',
+    title: 'मात्रा – Matras and Barakhadi',
+    subtitle: 'Book page 10–17 • கூட்டெழுத்துக்கள்',
+    icon: '🧩',
+    layout: 'letters',
+    intro: 'A matra is a sign added to a consonant to change its vowel sound. Learn the 11 matras with the letter क, then read the barakhadi table.',
+    groups: [
+      {
+        title: 'मात्राएँ (Vowel signs on क)',
+        note: "The base sound 'क' changes with each sign.",
+        items: [
+          { hindi: 'का', tamil: 'கா', roman: 'kaa', example: 'काम', exampleTamil: 'வேலை' },
+          { hindi: 'कि', tamil: 'கி', roman: 'ki', example: 'किताब', exampleTamil: 'புத்தகம்' },
+          { hindi: 'की', tamil: 'கீ', roman: 'kee', example: 'कीमत', exampleTamil: 'விலை' },
+          { hindi: 'कु', tamil: 'கு', roman: 'ku', example: 'कुर्सी', exampleTamil: 'நாற்காலி' },
+          { hindi: 'कू', tamil: 'கூ', roman: 'koo', example: 'कूदना', exampleTamil: 'குதிக்க' },
+          { hindi: 'के', tamil: 'கே', roman: 'ke', example: 'केला', exampleTamil: 'வாழைப்பழம்' },
+          { hindi: 'कै', tamil: 'கை', roman: 'kai', example: 'कैंची', exampleTamil: 'கத்தரிக்கோல்' },
+          { hindi: 'को', tamil: 'கோ', roman: 'ko', example: 'कोयल', exampleTamil: 'குயில்' },
+          { hindi: 'कौ', tamil: 'கௌ', roman: 'kau', example: 'कौन', exampleTamil: 'யார்' },
+          { hindi: 'कं', tamil: 'கம்', roman: 'kam', example: 'कंगन', exampleTamil: 'வளையல்' },
+          { hindi: 'कः', tamil: 'கஃ', roman: 'kah', example: 'दुःख', exampleTamil: 'துன்பம்' },
+        ],
+      },
+      {
+        title: 'संयुक्त व्यंजन (Joining signs)',
+        note: 'The sign ् (halant) removes the vowel sound.',
+        items: [
+          { hindi: 'क्या', tamil: 'க்யா', roman: 'kya', example: 'क्या?', exampleTamil: 'என்ன?' },
+          { hindi: 'क्ष', tamil: 'க்ஷ', roman: 'ksha', example: 'क्षेत्र', exampleTamil: 'பகுதி' },
+          { hindi: 'त्र', tamil: 'த்ர', roman: 'tra', example: 'त्रिशूल', exampleTamil: 'திரிசூலம்' },
+          { hindi: 'ज्ञ', tamil: 'ஞ்ய', roman: 'gya', example: 'ज्ञान', exampleTamil: 'அறிவு' },
+          { hindi: 'श्र', tamil: 'ஸ்ர', roman: 'shra', example: 'श्रम', exampleTamil: 'உழைப்பு' },
+        ],
+      },
+    ],
+    tables: [
+      {
+        title: 'Barakhadi of क (क का बारहखड़ी)',
+        headers: ['Sign', 'Form', 'Tamil sound', 'Example'],
+        rows: [
+          ['अ', 'क', 'க', 'कमल'],
+          ['आ', 'का', 'கா', 'काम'],
+          ['इ', 'कि', 'கி', 'किताब'],
+          ['ई', 'की', 'கீ', 'कीमत'],
+          ['उ', 'कु', 'கு', 'कुर्सी'],
+          ['ऊ', 'कू', 'கூ', 'कूदना'],
+          ['ऋ', 'कृ', 'க்ரு', 'कृषि'],
+          ['ए', 'के', 'கே', 'केला'],
+          ['ऐ', 'कै', 'கை', 'कैंची'],
+          ['ओ', 'को', 'கோ', 'कोयल'],
+          ['औ', 'कौ', 'கௌ', 'कौन'],
+          ['अं', 'कं', 'கம்', 'कंगन'],
+          ['अः', 'कः', 'கஃ', 'दुःख'],
+        ],
+      },
+    ],
+    tips: ['Practise writing each row in a notebook. Say the Tamil sound aloud as you write.'],
+    quiz: [
+      { q: "Which matra makes the 'ஈ' sound?", options: ['ा', 'ि', 'ी', 'ु'], answer: 2 },
+      { q: 'किताब is read as:', options: ['கிதாப்', 'கீதாப்', 'குதாப்', 'கேதாப்'], answer: 0 },
+      { q: 'कुर्सी means:', options: ['மேசை', 'நாற்காலி', 'கதவு', 'ஜன்னல்'], answer: 1 },
+    ],
+  },
+];

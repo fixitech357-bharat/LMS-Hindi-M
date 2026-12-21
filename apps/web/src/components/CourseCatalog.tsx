@@ -17,6 +17,7 @@ const PLAN_BADGE: Record<string, string> = {
   'Kids Hindi': 'bg-pink-100 text-pink-700 border-pink-200',
   'Speak & Practice': 'bg-amber-100 text-amber-800 border-amber-200',
   'Personal Guidance': 'bg-indigo-100 text-indigo-700 border-indigo-200',
+  'Free': 'bg-emerald-100 text-emerald-700 border-emerald-200',
 };
 
 interface Props {
@@ -147,7 +148,7 @@ export const CourseCatalog: React.FC<Props> = ({ role }) => {
               <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                 <Layers className="h-4 w-4 text-orange-500" /> Course Lessons ({lessons.length})
               </h3>
-              <span className="text-xs font-bold text-blue-700">₹{Number(selectedCourse.price).toLocaleString('en-IN')}</span>
+              <span className="text-xs font-bold text-blue-700">{Number(selectedCourse.price) === 0 ? 'Free course' : `₹${Number(selectedCourse.price).toLocaleString('en-IN')}`}</span>
             </div>
 
             {lessons.length === 0 ? (
@@ -162,12 +163,16 @@ export const CourseCatalog: React.FC<Props> = ({ role }) => {
                       className="group flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:shadow-md hover:border-orange-200 transition-all"
                     >
                       <div className="flex items-center gap-4 flex-1 min-w-0">
-                        <div className="relative w-24 h-16 rounded-lg overflow-hidden shrink-0 bg-slate-200">
-                          <img
-                            src={lesson.thumbnailUrl || selectedCourse.thumbnail}
-                            alt=""
-                            className="w-full h-full object-cover"
-                          />
+                        <div className="relative w-24 h-16 rounded-lg overflow-hidden shrink-0 bg-slate-200 flex items-center justify-center">
+                          {lesson.bookContent?.key ? (
+                            <span className="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-400 to-emerald-500 text-white text-xl">📖</span>
+                          ) : (
+                            <img
+                              src={lesson.thumbnailUrl || selectedCourse.thumbnail}
+                              alt=""
+                              className="w-full h-full object-cover"
+                            />
+                          )}
                           <span className="absolute top-1 left-1 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                             {idx + 1}
                           </span>
@@ -176,7 +181,7 @@ export const CourseCatalog: React.FC<Props> = ({ role }) => {
                           <h4 className="text-sm font-bold text-slate-800 truncate">{lesson.title}</h4>
                           <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">{lesson.description}</p>
                           <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold text-emerald-700">
-                            <BookOpen className="h-3 w-3" /> Video lesson {idx === 0 ? '• Free preview' : '• Plan lesson'}
+                            <BookOpen className="h-3 w-3" /> {lesson.bookContent?.key ? 'Interactive book section' : `Video lesson ${idx === 0 ? '• Free preview' : '• Plan lesson'}`}
                           </span>
                         </div>
                       </div>
@@ -238,7 +243,7 @@ export const CourseCatalog: React.FC<Props> = ({ role }) => {
                   </span>
                 )}
                 <span className="absolute bottom-3 right-3 bg-white/95 text-slate-800 text-xs font-extrabold px-2.5 py-1 rounded-lg shadow">
-                  ₹{Number(course.price).toLocaleString('en-IN')}
+                  {Number(course.price) === 0 ? 'Free' : `₹${Number(course.price).toLocaleString('en-IN')}`}
                 </span>
                 {locked && (
                   <div className="absolute inset-0 flex items-center justify-center bg-slate-900/35">

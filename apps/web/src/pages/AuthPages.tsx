@@ -7,6 +7,17 @@ import { Mail, Lock, User as UserIcon, ArrowRight, ShieldCheck, HelpCircle } fro
 import { GoogleLogin } from '@react-oauth/google';
 import toast from 'react-hot-toast';
 
+const API = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000');
+
+async function readJson(res: Response) {
+  const text = await res.text();
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error('The server is not reachable. Please try again later.');
+  }
+}
+
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
   password: z.string().min(6, 'Password must be at least 6 characters')
@@ -75,12 +86,12 @@ export const Login: React.FC<AuthPagesProps> = ({ onLoginSuccess }) => {
 
     setLoading(true);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000')}/api/v1/auth/login`, {
+      const res = await fetch(`${API}/api/v1/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
       });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok) throw new Error(data.message || 'Login failed');
 
       onLoginSuccess(data.token, data.user);
@@ -96,12 +107,12 @@ export const Login: React.FC<AuthPagesProps> = ({ onLoginSuccess }) => {
   const handleGoogleSuccess = async (credentialResponse: any) => {
     try {
       setLoading(true);
-      const res = await fetch(`${import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000')}/api/v1/auth/google`, {
+      const res = await fetch(`${API}/api/v1/auth/google`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken: credentialResponse.credential })
       });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok) throw new Error(data.message || 'Google Login failed');
       onLoginSuccess(data.token, data.user);
       navigate('/dashboard');
@@ -225,22 +236,22 @@ export const Register: React.FC<AuthPagesProps> = ({ onLoginSuccess }) => {
     setLoading(true);
     try {
       if (step === 1) {
-        const res = await fetch(`${import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000')}/api/v1/auth/send-register-otp`, {
+        const res = await fetch(`${API}/api/v1/auth/send-register-otp`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email })
         });
-        const data = await res.json();
+        const data = await readJson(res);
         if (!res.ok) throw new Error(data.message || 'Failed to send OTP');
         toast.success(data.message);
         setStep(2);
       } else {
-        const res = await fetch(`${import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000')}/api/v1/auth/register`, {
+        const res = await fetch(`${API}/api/v1/auth/register`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, password, role, otp })
         });
-        const data = await res.json();
+        const data = await readJson(res);
         if (!res.ok) throw new Error(data.message || 'Registration failed');
 
         onLoginSuccess(data.token, data.user);
@@ -257,12 +268,12 @@ export const Register: React.FC<AuthPagesProps> = ({ onLoginSuccess }) => {
   const handleGoogleSuccess = async (credentialResponse: any) => {
     try {
       setLoading(true);
-      const res = await fetch(`${import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000')}/api/v1/auth/google`, {
+      const res = await fetch(`${API}/api/v1/auth/google`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken: credentialResponse.credential })
       });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok) throw new Error(data.message || 'Google Login failed');
       onLoginSuccess(data.token, data.user);
       navigate('/dashboard');
@@ -434,23 +445,23 @@ export const ForgotPassword: React.FC = () => {
     setLoading(true);
     try {
       if (step === 1) {
-        const res = await fetch(`${import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000')}/api/v1/auth/forgot-password`, {
+        const res = await fetch(`${API}/api/v1/auth/forgot-password`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email })
         });
-        const data = await res.json();
+        const data = await readJson(res);
         if (!res.ok) throw new Error(data.message || 'Failed to request reset');
 
         toast.success(data.message);
         setStep(2);
       } else {
-        const res = await fetch(`${import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000')}/api/v1/auth/reset-password`, {
+        const res = await fetch(`${API}/api/v1/auth/reset-password`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, otp, newPassword })
         });
-        const data = await res.json();
+        const data = await readJson(res);
         if (!res.ok) throw new Error(data.message || 'Failed to reset password');
 
         toast.success(data.message);

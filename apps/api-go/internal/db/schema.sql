@@ -64,6 +64,7 @@ CREATE TABLE IF NOT EXISTS lessons (
     thumbnail_url TEXT,
     is_premium BOOLEAN NOT NULL DEFAULT FALSE,
     "order" INTEGER NOT NULL DEFAULT 1,
+    book_content JSONB,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -309,3 +310,5 @@ CREATE TABLE IF NOT EXISTS tutor_applications (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_tutor_apps_status ON tutor_applications(status, created_at DESC);
+
+ALTER TABLE lessons ADD COLUMN IF NOT EXISTS book_content JSONB;

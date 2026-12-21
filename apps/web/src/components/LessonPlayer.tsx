@@ -5,6 +5,8 @@ import toast from 'react-hot-toast';
 import { useParams, useNavigate } from 'react-router-dom';
 import { HindiGames } from './HindiGames';
 import { SecureVideoPlayer } from './security/SecureVideoPlayer';
+import { BookLesson } from './BookLesson';
+import { BOOK_BY_KEY } from '../data/book';
 
 interface LessonPlayerProps {
   courseId?: string;
@@ -22,6 +24,7 @@ interface LessonContent {
   pdfUrl: string;
   vocabulary: Array<{ word: string; pron: string; eng: string; tam: string }>;
   quiz: { q: string; opts: string[]; ans: number };
+  bookKey?: string;
 }
 
 const EMPTY_LESSON: LessonContent = {
@@ -59,6 +62,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ courseId, lessonId, 
           pdfUrl: '#download-pdf',
           vocabulary: [],
           quiz: { q: '', opts: [], ans: 0 },
+          bookKey: data.bookContent?.key,
         });
       })
       .catch(() => {});
@@ -350,6 +354,22 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ courseId, lessonId, 
       .catch(console.error);
     }
   }, [watchPercent, quizFetched]);
+
+  const bookSection = lesson.bookKey ? BOOK_BY_KEY[lesson.bookKey] : undefined;
+  if (bookSection) {
+    const completeBookSection = async () => {
+      await handleUpdateProgress({ watchPercentage: 100, pdfOpened: true, quizScore: 100 });
+      await handleCompleteLesson();
+    };
+    return (
+      <BookLesson
+        section={bookSection}
+        completed={completed}
+        onBack={() => (onBack ? onBack() : navigate('/dashboard'))}
+        onComplete={completeBookSection}
+      />
+    );
+  }
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto font-sans pb-12">
