@@ -22,6 +22,7 @@ jobs:
       VITE_API_URL: ${{ vars.VITE_API_URL }}
       VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
       VITE_ENABLE_SANDBOX: ${{ vars.VITE_ENABLE_SANDBOX }}
+      VITE_UPI_ID: ${{ vars.VITE_UPI_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

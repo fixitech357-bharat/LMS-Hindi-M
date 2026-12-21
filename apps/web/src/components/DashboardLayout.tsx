@@ -6,7 +6,7 @@ import {
   Shield, Video, Award, HelpCircle, MessageSquare, 
   ChevronDown, User as UserIcon, LogOut, Heart, 
   Bell, CreditCard, FileText, ListTodo, Sparkles,
-  Gamepad2, UserCircle, CalendarCheck, BarChart3, Gift, GraduationCap
+  Gamepad2, UserCircle, CalendarCheck, BarChart3, Gift, GraduationCap, Languages, BadgeCheck
 } from 'lucide-react';
 
 interface SidebarItem {
@@ -106,6 +106,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           { label: 'Tutor Applications', icon: <GraduationCap className="h-4 w-4 text-emerald-600" />, active: activeTab === 'Tutor Applications' },
           { label: 'Member Mgmt', icon: <Users className="h-4 w-4" />, active: activeTab === 'Member Mgmt' },
           { label: 'Subscriptions', icon: <Award className="h-4 w-4" />, active: activeTab === 'Subscriptions' },
+          { label: 'Payment Verification', icon: <BadgeCheck className="h-4 w-4 text-emerald-600" />, active: activeTab === 'Payment Verification' },
           { label: 'Schedule Classes', icon: <Calendar className="h-4 w-4" />, active: activeTab === 'Schedule Classes' },
           { label: 'Course Publishing', icon: <BookOpen className="h-4 w-4" />, active: activeTab === 'Course Publishing' },
           { label: 'Manage Notes', icon: <FileText className="h-4 w-4" />, active: activeTab === 'Manage Notes' },
@@ -118,6 +119,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           { label: 'Games Manager', icon: <Gamepad2 className="h-4 w-4 text-indigo-500" />, active: activeTab === 'Games Manager' },
           { label: 'System Settings', icon: <Settings className="h-4 w-4" />, active: activeTab === 'System Settings' },
           { label: 'Security Logs', icon: <Shield className="h-4 w-4 text-red-500" />, active: activeTab === 'Security Logs' },
+          { label: 'Translator', icon: <Languages className="h-4 w-4 text-orange-500" />, active: activeTab === 'Translator' },
           { label: 'Profile Settings', icon: <Settings className="h-4 w-4 text-slate-400" />, active: activeTab === 'Profile Settings' },
           { label: 'My Profile', icon: <UserCircle className="h-4 w-4 text-slate-500" />, active: activeTab === 'My Profile' }
         ];
@@ -125,6 +127,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         return [
           { label: 'LMS Overview', icon: <BarChart2 className="h-4 w-4" />, active: activeTab === 'LMS Overview' || activeTab === 'Overview' },
           { label: 'Member Mgmt', icon: <Users className="h-4 w-4" />, active: activeTab === 'Member Mgmt' },
+          { label: 'Payment Verification', icon: <BadgeCheck className="h-4 w-4 text-emerald-600" />, active: activeTab === 'Payment Verification' },
           { label: 'Tutor Applications', icon: <GraduationCap className="h-4 w-4 text-emerald-600" />, active: activeTab === 'Tutor Applications' },
           { label: 'Tutors & Students', icon: <Users className="h-4 w-4" />, active: activeTab === 'Tutors & Students' },
           { label: 'Schedule Classes', icon: <Calendar className="h-4 w-4" />, active: activeTab === 'Schedule Classes' },
@@ -137,6 +140,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           { label: 'Referrals Data', icon: <Gift className="h-4 w-4 text-pink-500" />, active: activeTab === 'Referrals Data' },
           { label: 'Attendance', icon: <CalendarCheck className="h-4 w-4 text-blue-500" />, active: activeTab === 'Attendance' },
           { label: 'Games Manager', icon: <Gamepad2 className="h-4 w-4 text-indigo-500" />, active: activeTab === 'Games Manager' },
+          { label: 'Translator', icon: <Languages className="h-4 w-4 text-orange-500" />, active: activeTab === 'Translator' },
           { label: 'Profile Settings', icon: <Settings className="h-4 w-4 text-slate-400" />, active: activeTab === 'Profile Settings' },
           { label: 'My Profile', icon: <UserCircle className="h-4 w-4 text-slate-500" />, active: activeTab === 'My Profile' }
         ];
@@ -152,6 +156,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           { label: 'Chat Room', icon: <MessageSquare className="h-4 w-4" />, active: activeTab === 'Chat Room' },
           { label: 'Attendance', icon: <CalendarCheck className="h-4 w-4 text-blue-500" />, active: activeTab === 'Attendance' },
           { label: 'Refer & Earn', icon: <Gift className="h-4 w-4 text-pink-500" />, active: activeTab === 'Refer & Earn' },
+          { label: 'Translator', icon: <Languages className="h-4 w-4 text-orange-500" />, active: activeTab === 'Translator' },
           { label: 'Profile Settings', icon: <Settings className="h-4 w-4 text-slate-400" />, active: activeTab === 'Profile Settings' },
           { label: 'My Profile', icon: <UserCircle className="h-4 w-4 text-slate-500" />, active: activeTab === 'My Profile' }
         ];
@@ -171,6 +176,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           { label: 'Games', icon: <Gamepad2 className="h-4 w-4 text-indigo-500" />, active: activeTab === 'Games' },
           { label: 'Refer & Earn', icon: <Gift className="h-4 w-4 text-pink-500" />, active: activeTab === 'Refer & Earn' },
           { label: 'Become a Tutor', icon: <GraduationCap className="h-4 w-4 text-emerald-600" />, active: activeTab === 'Become a Tutor' },
+          { label: 'Translator', icon: <Languages className="h-4 w-4 text-orange-500" />, active: activeTab === 'Translator' },
           { label: 'Profile Settings', icon: <Settings className="h-4 w-4 text-slate-400" />, active: activeTab === 'Profile Settings' },
           { label: 'My Profile', icon: <UserCircle className="h-4 w-4 text-slate-500" />, active: activeTab === 'My Profile' }
         ];

@@ -147,6 +147,10 @@ type PaymentJSON struct {
 	RazorpaySignature string     `json:"razorpaySignature,omitempty"`
 	Status            string     `json:"status"`
 	PaymentMethod     string     `json:"paymentMethod,omitempty"`
+	ProofURL          string     `json:"proofUrl,omitempty"`
+	ProofStatus       string     `json:"proofStatus,omitempty"`
+	PaymentReference  string     `json:"paymentReference,omitempty"`
+	ReviewNote        string     `json:"reviewNote,omitempty"`
 	PaidAt            *time.Time `json:"paidAt,omitempty"`
 	CreatedAt         time.Time  `json:"createdAt"`
 	UpdatedAt         time.Time  `json:"updatedAt"`
@@ -154,13 +158,15 @@ type PaymentJSON struct {
 
 const paymentCols = `id::text, user_id::text, COALESCE(plan_id, ''), plan_name, amount,
 currency, razorpay_order_id, COALESCE(razorpay_payment_id, ''), COALESCE(razorpay_signature, ''),
-status, COALESCE(payment_method, ''), paid_at, created_at, updated_at`
+status, COALESCE(payment_method, ''), COALESCE(proof_url, ''), COALESCE(proof_status, ''),
+COALESCE(payment_reference, ''), COALESCE(review_note, ''), paid_at, created_at, updated_at`
 
 func paymentDest(p *PaymentJSON) []any {
 	return []any{
 		&p.ID, &p.UserID, &p.PlanID, &p.PlanName, &p.Amount, &p.Currency,
 		&p.RazorpayOrderID, &p.RazorpayPaymentID, &p.RazorpaySignature, &p.Status,
-		&p.PaymentMethod, &p.PaidAt, &p.CreatedAt, &p.UpdatedAt,
+		&p.PaymentMethod, &p.ProofURL, &p.ProofStatus, &p.PaymentReference,
+		&p.ReviewNote, &p.PaidAt, &p.CreatedAt, &p.UpdatedAt,
 	}
 }
 

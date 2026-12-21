@@ -8,6 +8,8 @@ import { ChatModule } from '../components/ChatModule';
 import { TasksModule } from '../components/TasksModule';
 import { SettingsPanel } from '../components/SettingsPanel';
 import { PaymentHistory } from '../components/PaymentHistory';
+import { PaymentVerification } from '../components/PaymentVerification';
+import { TranslatorModule } from '../components/TranslatorModule';
 import { LiveCalendar } from '../components/LiveCalendar';
 import { MyCertificates } from '../components/MyCertificates';
 import { TutorApplication } from '../components/TutorApplication';
@@ -207,6 +209,14 @@ export const Dashboards: React.FC<DashboardsProps> = ({ role, activeTab, onTabCh
 
   if (activeTab === 'Payments & Tiers' || activeTab === 'Subscriptions') {
     return <PaymentHistory />;
+  }
+
+  if (activeTab === 'Payment Verification') {
+    return <PaymentVerification />;
+  }
+
+  if (activeTab === 'Translator') {
+    return <TranslatorModule />;
   }
 
   if (activeTab === 'Certificates') {

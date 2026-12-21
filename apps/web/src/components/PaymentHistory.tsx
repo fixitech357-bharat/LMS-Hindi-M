@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from './ui/button';
-import { Clock, IndianRupee, ShieldCheck, CheckCircle2, XCircle, ArrowRight, X, AlertCircle, Award, CreditCard, Printer, FileText, Loader2 } from 'lucide-react';
+import { Clock, IndianRupee, ShieldCheck, CheckCircle2, XCircle, ArrowRight, X, AlertCircle, Award, CreditCard, Printer, FileText, Loader2, QrCode, Upload, BadgeCheck } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import toast from 'react-hot-toast';
 import { PLANS, isPaidPlan } from '@xtutiraiseup/shared';
+
+const API = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000');
+const UPI_ID = import.meta.env.VITE_UPI_ID || 'quickhindi@upi';
 
 interface Payment {
   _id: string;
@@ -11,6 +15,11 @@ interface Payment {
   amount: number;
   planName: string;
   status: string;
+  paymentMethod?: string;
+  proofUrl?: string;
+  proofStatus?: string;
+  paymentReference?: string;
+  reviewNote?: string;
   createdAt: string;
 }
 
@@ -21,6 +30,13 @@ export const PaymentHistory: React.FC = () => {
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [activeInvoice, setActiveInvoice] = useState<Payment | null>(null);
+
+  // UPI QR payment + screenshot upload states
+  const [qrPlan, setQrPlan] = useState<{ name: string; price: number } | null>(null);
+  const [qrUtr, setQrUtr] = useState('');
+  const [qrProofUrl, setQrProofUrl] = useState('');
+  const [qrUploading, setQrUploading] = useState(false);
+  const [qrSubmitting, setQrSubmitting] = useState(false);
 
   // Simulated gateway modal states
   const [showSimulatedGateway, setShowSimulatedGateway] = useState(false);
@@ -249,6 +265,69 @@ export const PaymentHistory: React.FC = () => {
     }
   };
 
+  const openQrPayment = (plan: string, price: number) => {
+    setMessage('');
+    setErrorMessage('');
+    setQrUtr('');
+    setQrProofUrl('');
+    setQrPlan({ name: plan, price });
+  };
+
+  const handleProofUpload = async (file: File | null) => {
+    if (!file) return;
+    setQrUploading(true);
+    try {
+      const token = localStorage.getItem('token');
+      const body = new FormData();
+      body.append('file', file);
+      const res = await fetch(`${API}/api/v1/media/upload`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Upload failed');
+      setQrProofUrl(data.url);
+      toast.success('Screenshot uploaded');
+    } catch (err: any) {
+      toast.error(err.message || 'Upload failed');
+    } finally {
+      setQrUploading(false);
+    }
+  };
+
+  const handleSubmitManualPayment = async () => {
+    if (!qrPlan) return;
+    if (!qrProofUrl) {
+      toast.error('Please upload the payment screenshot');
+      return;
+    }
+    setQrSubmitting(true);
+    try {
+      const token = localStorage.getItem('token');
+      const res = await fetch(`${API}/api/v1/payments/manual`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          plan: qrPlan.name,
+          method: 'upi_qr',
+          reference: qrUtr.trim(),
+          proofUrl: qrProofUrl,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Could not submit payment');
+      setMessage(data.message || 'Payment sent for verification.');
+      toast.success('Payment sent for verification');
+      setQrPlan(null);
+      fetchHistory();
+    } catch (err: any) {
+      toast.error(err.message || 'Could not submit payment');
+    } finally {
+      setQrSubmitting(false);
+    }
+  };
+
   return (
     <div className="space-y-8 font-sans">
       {/* Upgrade cards */}
@@ -321,7 +400,7 @@ export const PaymentHistory: React.FC = () => {
                   </ul>
                 </div>
                 <Button 
-                  onClick={() => handleUpgrade(plan.name, plan.price)} 
+                  onClick={() => openQrPayment(plan.name, plan.price)} 
                   disabled={processing || isActive || isLower}
                   className={`w-full mt-4 text-xs py-2 h-auto ${plan.popular ? 'bg-orange-500 hover:bg-orange-600' : 'bg-blue-600 hover:bg-blue-700'}`}
                 >
@@ -361,11 +440,18 @@ export const PaymentHistory: React.FC = () => {
                     <td className="py-3 text-slate-800">₹{p.amount}</td>
                     <td className="py-3 font-bold text-blue-600">{p.planName}</td>
                     <td className="py-3">
-                      <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
-                        p.status === 'paid' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'
+                      <span className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
+                        p.status === 'paid' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : p.status === 'pending' ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                            : 'bg-rose-50 text-rose-700 border border-rose-200'
                       }`}>
-                        {p.status}
+                        {p.status === 'paid' && <BadgeCheck className="h-3 w-3" />}
+                        {p.status === 'paid' ? 'PAID' : p.status === 'pending' ? 'Pending verification' : p.status}
                       </span>
+                      {p.proofUrl && (
+                        <a href={p.proofUrl} target="_blank" rel="noreferrer" className="block mt-1 text-[10px] text-blue-600 underline">View proof</a>
+                      )}
+                      {p.reviewNote && <p className="text-[10px] text-slate-400 mt-0.5">{p.reviewNote}</p>}
                     </td>
                     <td className="py-3 text-right">
                       <button 
@@ -428,6 +514,80 @@ export const PaymentHistory: React.FC = () => {
                   Cancel / Fail Payment
                 </Button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* UPI QR Payment + Screenshot Verification Modal */}
+      {qrPlan && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div className="bg-gradient-to-r from-orange-500 to-emerald-500 text-white p-5 flex items-center justify-between">
+              <div>
+                <h4 className="font-extrabold text-sm flex items-center gap-2"><QrCode className="h-4 w-4" /> Scan QR to Pay</h4>
+                <p className="text-[11px] text-white/90 mt-0.5">{qrPlan.name} Plan • ₹{qrPlan.price.toLocaleString('en-IN')}</p>
+              </div>
+              <button onClick={() => setQrPlan(null)} className="p-1 rounded hover:bg-white/20"><X className="h-4 w-4" /></button>
+            </div>
+            <div className="p-5 space-y-4 text-xs">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center gap-3">
+                <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                  <QRCodeSVG
+                    value={`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Quick Hindi Learning')}&am=${qrPlan.price}&cu=INR&tn=${encodeURIComponent(qrPlan.name + ' Plan')}`}
+                    size={180}
+                    level="M"
+                    fgColor="#0f172a"
+                  />
+                </div>
+                <div className="text-center">
+                  <p className="font-black text-lg text-emerald-700">₹{qrPlan.price.toLocaleString('en-IN')}</p>
+                  <p className="text-[11px] text-slate-500">UPI ID: <span className="font-bold text-slate-800">{UPI_ID}</span></p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Scan with any UPI app and pay the exact amount.</p>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="font-bold text-slate-700">UPI Reference / UTR number</label>
+                <input
+                  value={qrUtr}
+                  onChange={(e) => setQrUtr(e.target.value)}
+                  placeholder="Example: 430123456789"
+                  className="w-full border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-orange-400"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="font-bold text-slate-700">Payment screenshot <span className="text-rose-500">*</span></label>
+                <label className={`flex items-center justify-center gap-2 border-2 border-dashed rounded-xl p-3 cursor-pointer transition-colors ${qrProofUrl ? 'border-emerald-300 bg-emerald-50 text-emerald-700' : 'border-slate-300 hover:border-orange-400 text-slate-500'}`}>
+                  {qrUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : qrProofUrl ? <CheckCircle2 className="h-4 w-4" /> : <Upload className="h-4 w-4" />}
+                  <span className="font-semibold">{qrUploading ? 'Uploading...' : qrProofUrl ? 'Screenshot uploaded — change file' : 'Upload payment screenshot (JPG / PNG)'}</span>
+                  <input type="file" accept="image/*" className="hidden" onChange={(e) => handleProofUpload(e.target.files?.[0] || null)} />
+                </label>
+                {qrProofUrl && (
+                  <img src={qrProofUrl} alt="Payment proof" className="mt-2 max-h-36 rounded-lg border border-slate-200 mx-auto" />
+                )}
+              </div>
+
+              <div className="bg-amber-50 border border-amber-200 text-amber-800 text-[10px] p-2.5 rounded-lg">
+                After you send the form, the admin checks your screenshot and activates your plan. You will get a notification when approved.
+              </div>
+
+              <Button
+                onClick={handleSubmitManualPayment}
+                disabled={qrSubmitting || qrUploading || !qrProofUrl}
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs py-2.5 h-auto gap-1.5"
+              >
+                {qrSubmitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5" />}
+                Submit for Payment Verification
+              </Button>
+              <button
+                onClick={() => { const p = qrPlan; setQrPlan(null); handleUpgrade(p.name, p.price); }}
+                disabled={processing}
+                className="w-full text-[11px] text-blue-600 hover:underline"
+              >
+                Or pay online with Razorpay (test mode)
+              </button>
             </div>
           </div>
         </div>

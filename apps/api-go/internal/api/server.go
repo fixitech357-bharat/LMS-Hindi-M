@@ -96,6 +96,10 @@ func (s *Server) routes() {
 	m.HandleFunc("POST "+v1+"/payments/create-order", s.requireAuth(s.handleCreateOrder))
 	m.HandleFunc("POST "+v1+"/payments/verify", s.requireAuth(s.handleVerifyPayment))
 	m.HandleFunc("GET "+v1+"/payments/history", s.requireAuth(s.handlePaymentHistory))
+	m.HandleFunc("POST "+v1+"/payments/manual", s.requireAuth(s.handleManualPayment))
+	m.HandleFunc("GET "+v1+"/payments/admin", s.adminOnly(s.handleListAllPayments))
+	m.HandleFunc("PUT "+v1+"/payments/{id}/review", s.adminOnly(s.handleReviewPayment))
+	m.HandleFunc("POST "+v1+"/translate", s.requireAuth(s.handleTranslate))
 	m.HandleFunc("POST "+v1+"/payments/webhook", s.handlePaymentWebhook)
 
 	// Courses, lessons, progress

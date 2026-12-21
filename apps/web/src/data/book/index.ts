@@ -5,6 +5,7 @@ import { BOOK_C } from './bookC';
 import { BOOK_D } from './bookD';
 import { BOOK_E } from './bookE';
 import { BOOK_F } from './bookF';
+import { BOOK_G } from './bookG';
 
 export const BOOK_SECTIONS: BookSection[] = [
   ...BOOK_A,
@@ -13,6 +14,7 @@ export const BOOK_SECTIONS: BookSection[] = [
   ...BOOK_D,
   ...BOOK_E,
   ...BOOK_F,
+  ...BOOK_G,
 ];
 
 export const BOOK_BY_KEY: Record<string, BookSection> = Object.fromEntries(

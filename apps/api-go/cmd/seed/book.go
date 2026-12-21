@@ -36,6 +36,8 @@ var bookSections = []bookLessonSeed{
 	{"15-verbs", "व्याकरण: क्रिया और काल – Verbs & Tenses", "Pronouns, tenses and common verb forms."},
 	{"16-sentences", "रोज़मर्रा के वाक्य – Everyday Sentences", "Useful Hindi sentences with Tamil sound and meaning."},
 	{"17-practice", "अभ्यास – Practice Exercises", "Fill in the blanks, match and make sentences."},
+	{"18-proverbs", "பழமொழிகள் – Hindi Proverbs", "Common Hindi proverbs with Tamil meaning."},
+	{"19-stories-gandhi", "சிறுகதைகள் மற்றும் காந்தி – Stories & Gandhi", "Short stories, moral lessons and Mahatma Gandhi facts."},
 }
 
 func seedBookCourse(ctx context.Context, tx pgx.Tx, tutorID string, now time.Time) {
